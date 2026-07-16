@@ -2,7 +2,26 @@
 
 A client-ready Next.js presentation containing ten distinct, live website demos for the October 2026 Paris seminar on the rights and future of Hindus in Bangladesh.
 
-These are responsive React interfaces, not full-page image mockups. Every concept has real HTML content, scrolling sections, working navigation, hover/focus states, registration and donation flows, and concept-specific interactions. The presentation keeps the switcher fixed at the bottom and supports keyboard navigation. The selected production website is planned to go live by August 2026.
+These are responsive React interfaces, not full-page image mockups. Every concept has real HTML content, every section requested in `Paris Website.pdf`, working navigation, hover/focus states, registration and donation checkouts, and concept-specific interactions. The presentation keeps the switcher fixed at the bottom and supports keyboard navigation. The selected production website is planned to go live by August 2026.
+
+## Complete brief coverage in every concept
+
+Each of the ten live directions includes the same complete, production-shaped information architecture:
+
+- Homepage update carousel, theme, Paris date/venue, registration, donation, countdown, seminar rationale, headline statistics, speakers, partners and sponsors
+- About section with rationale, mission, vision, organising team and advisory council profiles
+- Context coverage for history, demographics, refugees and displacement, women and children, religious freedom, cultural contribution and contemporary challenges
+- Interactive Day 1 and Day 2 programme matching the supplied programme outline
+- Speaker cards with image, biography, country and optional social link
+- Publications, research, reports, video and media resources with external links
+- Register, volunteer, partner, sponsor and media-accreditation journeys
+- Media centre with releases, updates, coverage and interviews
+- Routed contact form for general, media, registration and donation enquiries
+- Mock registration payment and donation checkout ready for a real provider integration
+
+![Complete context section in Witness Mosaic](public/screenshots/complete-context-01.png)
+
+![Complete speaker section in Conscience in Motion](public/screenshots/complete-speakers-05.png)
 
 ## The ten designs
 
@@ -73,13 +92,13 @@ A contemporary policy workshop aesthetic that turns ideas into an actionable dec
 - Press the left/right arrow keys or number keys `1–0`.
 - Open the selected design in fullscreen.
 - Scroll independently inside every concept to explore its real page sections.
-- Open any **Register interest** action to test the complete registration success flow.
-- Open any **Donate** action to test amount selection, donor email, and simulated provider handoff.
+- Open any **Register interest** action to select a pass, enter delegate details, complete a mock card payment, and reach confirmation.
+- Open any **Donate** action to select an amount, enter a receipt email, choose Card, PayPal or Bank transfer, and complete the mock checkout.
 - Try concept-specific interactions such as evidence filtering, rotating testimony, the river statement, and declaration signing.
 
-## Donation integration
+## Payment integration
 
-The current donation flow intentionally stops at a simulated success state. A payment provider can be connected later by replacing that handoff with a server-created checkout session, validating the donation amount server-side, and adding success/cancel routes plus payment webhooks.
+The current registration and donation flows intentionally stop at simulated success states. A payment provider can be connected later by replacing each mock handoff with a server-created checkout session, validating amounts server-side, and adding success/cancel routes plus payment webhooks.
 
 No payment credentials or provider SDKs are included.
 
@@ -121,7 +140,7 @@ bun run build
 - `app/globals.css` — ten distinct design systems, responsive layouts, viewer UI, and motion
 - `app/layout.tsx` — fonts and metadata
 - `public/designs/` — source concept visuals used as the switcher thumbnails and design references
-- `public/assets/` — generated documentary and location photography used by the live demos
+- `public/assets/` — generated documentary, location and speaker photography used by the live demos
 - `public/screenshots/` — current browser captures of all ten live demos shown above
 - `components/ui/` — shadcn/ui primitives
 - `design-qa.md` — final visual and functional QA record

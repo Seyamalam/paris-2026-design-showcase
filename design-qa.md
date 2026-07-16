@@ -18,10 +18,26 @@ The source boards define each concept's visual language. The implementation inte
 ## Implementation evidence
 
 - Desktop screenshots: `public/screenshots/live-design-01.png` through `public/screenshots/live-design-10.png`
-- Mobile screenshots: `/tmp/paris-live-mobile-01.png`, `/tmp/paris-live-mobile-05.png`, `/tmp/paris-live-mobile-10.png`
+- Complete-section screenshots: `public/screenshots/complete-context-01.png`, `public/screenshots/complete-speakers-05.png`
+- Mobile screenshots: `public/screenshots/mobile-complete-01.png`, `public/screenshots/mobile-complete-05.png`
 - Desktop viewport: 1440 × 1024
 - Mobile viewport: 390 × 844
 - State: first viewport of each live concept with the persistent presentation switcher visible.
+
+## PDF requirement traceability
+
+The three-page `Paris Website.pdf` was rendered, read and checked against the live DOM. Every concept now includes:
+
+- Homepage: carousel, theme, Paris date and venue, registration, donation, countdown, rationale, statistics, speakers, partners and sponsors.
+- About: seminar rationale, mission, vision, organising team and advisory council profiles.
+- Context: historical background; demographic trends; refugees and displacement; women and children; religious-freedom incidents; cultural and societal contributions; contemporary challenges.
+- Programme: all supplied Day 1 and Day 2 stages, including the policy roundtable, Paris Declaration adoption and Agni Sakshi ceremony.
+- Speakers: illustrative image, biography, country and optional external social link.
+- Publications and media: research, government-report and video cards with thumbnails and new-tab links.
+- Engage: registration, volunteer, partner, sponsor and media-accreditation flows.
+- Media centre: press releases, updates, coverage and interviews.
+- Contact: general, media, registration and donation enquiry routes.
+- Payments: multi-step mock registration checkout and donation checkout with Card, PayPal and Bank transfer states. Both explicitly state that no real payment is processed.
 
 ## Full-view comparison evidence
 
@@ -57,20 +73,24 @@ Focused checks were made on typography, CTA placement, hero asset crop and event
 - Bottom thumbnails, previous/next buttons, arrow keys and number keys `1–0` switch between all ten live React pages.
 - Internal anchor navigation scrolls within the active website viewport.
 - Mobile navigation exposes a real open/close menu.
-- Registration accepts name, email and organisation, then reaches a success state.
-- Donation accepts a preset amount and email, then reaches a simulated provider-handoff success state.
+- Registration selects a paid pass, accepts name, email and organisation, completes a mock card step, and reaches confirmation.
+- Donation accepts a preset amount and email, switches between Card, PayPal and Bank transfer, and reaches a mock-payment confirmation.
+- Programme Day 2 reveals all eight supplied agenda stages.
+- Media-centre tabs swap realistic release, update, coverage and interview items.
+- The contact form routes four enquiry types and displays a successful submission state.
 - Evidence filters, rotating chorus testimony, river statements and declaration signing update live state.
 - Focusable controls use semantic buttons/links; dialogs include accessible titles and descriptions.
 - Reduced-motion preferences disable the ticker and page-entry animation.
-- Browser console and page-error checks were clear.
+- Browser page-error checks were clear. Next.js image warnings found during QA were resolved by giving leadership portraits explicit intrinsic dimensions.
 
 ## Comparison history
 
 1. The original implementation displayed each source board as one full-page image. This failed the requested live-website requirement and was replaced with ten independent React page structures.
 2. Desktop captures of concepts 01–10 confirmed the distinct layouts and persistent switcher.
 3. Concept 10 exposed headline/body overlap. The type scale, grid gap and hero height were adjusted; `public/screenshots/live-design-10.png` is the passing recapture.
-4. Mobile captures at 390 × 844 confirmed concepts 01, 05 and 10 fit without horizontal page overflow and keep the switcher accessible.
-5. Registration, donation, concept switching and page-specific interactions were exercised in-browser. No console or page errors remained.
+4. The full PDF information architecture and payment mocks were added to every concept, then inspected in concepts 01 and 05 at representative desktop and mobile states.
+5. Mobile capture at 390 × 844 initially exposed full-content grids retaining desktop column counts. The breakpoint rules were split, constrained and retested; concepts 01 and 05 now report `scrollWidth === clientWidth`.
+6. Registration, donation, Day 2 programme switching, concept switching and form states were exercised in-browser. No page errors remained.
 
 ## Findings
 
@@ -78,7 +98,7 @@ No actionable P0, P1 or P2 findings remain. The live implementations deliberatel
 
 ## Follow-up polish
 
-- P3: once the client selects a direction, expand that concept's secondary pages and tune its source fidelity at additional breakpoints.
+- P3: once the client selects a direction, replace illustrative profiles, placeholder copy, reserved logo slots and external resource destinations with approved production content.
 
 ## Final result
 
